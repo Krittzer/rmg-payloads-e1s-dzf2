@@ -9,6 +9,7 @@
         "SM-S921B"
       ],
       "kernelVersions": [
+        "6.1.157",
         "6.1.157-android14-11"
       ],
       "requiresFreshP0Session": true,
@@ -32,6 +33,7 @@
         "SM-S921B"
       ],
       "kernelVersions": [
+        "6.1.157",
         "6.1.157-android14-11"
       ],
       "requiresFreshP0Session": true,

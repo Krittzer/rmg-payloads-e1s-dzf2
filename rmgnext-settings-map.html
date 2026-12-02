@@ -1,0 +1,527 @@
+<title>RMG Next Settings Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one-column reference document; sticky anchor bar; entry rows grouped
+   by the app's own Settings sections. Palette: paper/ink with a root-green
+   accent, amber for cautions, red for destructive actions. */
+:root {
+  --bg: #f7f8f6;
+  --surface: #ffffff;
+  --fg: #1c211d;
+  --muted: #5b665e;
+  --line: #dfe4de;
+  --accent: #1d6b45;
+  --accent-soft: #e6f0ea;
+  --warn: #8a5b00;
+  --warn-soft: #fdf3df;
+  --danger: #a02c20;
+  --danger-soft: #fbeae7;
+  --mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101411;
+    --surface: #171d19;
+    --fg: #e4e9e4;
+    --muted: #97a49a;
+    --line: #2a332c;
+    --accent: #5cba8a;
+    --accent-soft: #1a2b21;
+    --warn: #e0b45c;
+    --warn-soft: #2d2415;
+    --danger: #e88476;
+    --danger-soft: #331d19;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101411;
+  --surface: #171d19;
+  --fg: #e4e9e4;
+  --muted: #97a49a;
+  --line: #2a332c;
+  --accent: #5cba8a;
+  --accent-soft: #1a2b21;
+  --warn: #e0b45c;
+  --warn-soft: #2d2415;
+  --danger: #e88476;
+  --danger-soft: #331d19;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.6 Inter, "Segoe UI", system-ui, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  margin: 0;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--surface);
+}
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 1.2rem 3rem; }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; text-wrap: balance; }
+h1 { font-size: 1.55rem; margin: 0.2rem 0 0.2rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; margin: 2.2rem 0 0.4rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+h2:first-of-type { border-top: none; }
+h3 { font-size: 0.95rem; margin: 1.2rem 0 0.2rem; }
+p { margin: 0.35rem 0; }
+.kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; color: var(--muted); }
+header.page { padding-bottom: 0.8rem; }
+nav.chips {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--surface);
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.6rem;
+}
+nav.chips a {
+  font-size: 0.78rem;
+  color: var(--fg);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+nav.chips a:hover { border-color: var(--accent); color: var(--accent); }
+.entry {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  margin: 0.55rem 0;
+}
+.entry > .name { font-weight: 600; font-size: 0.95rem; }
+.entry > .name .def { font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+.entry p { font-size: 0.9rem; color: var(--fg); }
+.entry .foryou {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 0.35rem 0.6rem;
+  border-radius: 0 6px 6px 0;
+}
+.entry .caution {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  border-left: 3px solid var(--warn);
+  background: var(--warn-soft);
+  padding: 0.35rem 0.6rem;
+  border-radius: 0 6px 6px 0;
+}
+.entry .dangerbox {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  border-left: 3px solid var(--danger);
+  background: var(--danger-soft);
+  padding: 0.35rem 0.6rem;
+  border-radius: 0 6px 6px 0;
+}
+code, .path { font-family: var(--mono); font-size: 0.84em; background: var(--accent-soft); padding: 0.05em 0.35em; border-radius: 4px; }
+.pairing { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0.4rem; align-items: stretch; margin: 0.8rem 0; }
+.pairing .box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.7rem; min-width: 0; }
+.pairing .box b { display: block; font-size: 0.85rem; }
+.pairing .box span { font-size: 0.78rem; color: var(--muted); }
+.pairing .link { align-self: center; color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+@media (max-width: 560px) {
+  .pairing { grid-template-columns: 1fr; }
+  .pairing .link { text-align: center; transform: rotate(90deg); }
+}
+.gates { display: grid; gap: 0.5rem; margin: 0.5rem 0; }
+.gate { display: flex; gap: 0.6rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.8rem; }
+.gate .dot { flex: 0 0 auto; width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 2px solid var(--muted); margin-top: 0.28rem; }
+.gate.on { border-color: var(--accent); background: var(--accent-soft); }
+.gate.on .dot { border-color: var(--accent); background: var(--accent); }
+.gate b { font-size: 0.9rem; display: block; }
+.gate span { font-size: 0.84rem; color: var(--muted); }
+.summary {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin: 1rem 0 0.4rem;
+}
+.summary h3 { margin: 0 0 0.3rem; }
+.summary ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+.summary li { font-size: 0.88rem; margin: 0.22rem 0; }
+table.plain { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+table.plain th, table.plain td { text-align: left; border-bottom: 1px solid var(--line); padding: 0.35rem 0.5rem 0.35rem 0; vertical-align: top; }
+table.plain th { color: var(--muted); font-weight: 600; }
+.footnote { font-size: 0.8rem; color: var(--muted); margin-top: 1.6rem; border-top: 1px solid var(--line); padding-top: 0.6rem; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+
+<header class="page">
+  <div class="kicker">Reference · dev.rushiranpise.rmgnext</div>
+  <h1>RMG Next Settings Map</h1>
+  <p>What every setting in Root My Galaxy Next does, in plain words — with notes for this phone
+  (SM-S921B, S921BXXSFDZF2, kernel 6.1.157) where it matters. Written from the app's own
+  source and its installed build (1.0+ci.59).</p>
+</header>
+
+<nav class="chips">
+  <a href="#pairing">The idea</a>
+  <a href="#payloads">Payloads</a>
+  <a href="#run">Run</a>
+  <a href="#root">Root</a>
+  <a href="#gates">Boot gates</a>
+  <a href="#shizuku">Shizuku</a>
+  <a href="#wireless">Wireless ADB</a>
+  <a href="#recovery">Recovery</a>
+  <a href="#system">System</a>
+</nav>
+
+<div class="wrap">
+
+<h2 id="pairing">The idea behind every setting</h2>
+<p>Root on this phone is three matched pieces, rebuilt at every boot:</p>
+<div class="pairing">
+  <div class="box"><b>Exploit</b><span>wins temporary root once, then hands over</span></div>
+  <div class="link">→</div>
+  <div class="box"><b>ksud + module</b><span>staged by the run; loads KernelSU into the kernel</span></div>
+  <div class="link">→</div>
+  <div class="box"><b>Manager app</b><span>the face you tap; must match the module's version</span></div>
+</div>
+<p>Everything below either decides <em>which</em> exploit/KernelSU the run uses, how the run
+behaves, or how the phone re-roots itself after a reboot. The version rule explains most
+"weird" settings: module, ksud and manager must come from the same release
+(3.2.5 = 32525, 3.3.1 = 32680), or the manager reports "not installed".</p>
+
+<div class="summary">
+  <h3>Recommended for this phone</h3>
+  <ul>
+    <li><b>Payload sources</b>: <code>Krittzer/rmg-payloads-e1s-dzf2</code> enabled (both entries live there); the app's two built-in sources optional as backup.</li>
+    <li><b>Payload mode</b>: Online. (Offline becomes useful once a run has fully succeeded — it reuses the verified copy with no network.)</li>
+    <li><b>Local payload</b>: cleared/none. If one is set, <em>every manual run uses it instead of the feed exploit</em> — that would silently bypass the 98260 payload.</li>
+    <li><b>Boot gate</b>: only <b>Auto Root via Timer</b>, and only after one fully-verified run. The SamTimer app's own auto-root stays off — one exploit chain per boot, ever.</li>
+    <li><b>Install KernelSU</b>: on. <b>Auto soft restart</b>: on.</li>
+    <li><b>Manager</b>: 3.3.1 while running the ksu331 entry; the app offers the right one per entry.</li>
+    <li><b>Shizuku</b>: auto start on boot — the timer gate depends on it.</li>
+  </ul>
+</div>
+
+<h2 id="payloads">Payload Management</h2>
+
+<div class="entry">
+  <div class="name">Payload mode <span class="def">Online / Offline</span></div>
+  <p>Where a run takes its payload from. <b>Online</b> reads your enabled sources and downloads
+  the current revision — the normal choice. <b>Offline</b> reuses the last payload that completed
+  a <em>verified</em> install and touches no network at all; the picker then names what's cached
+  rather than what the feed serves.</p>
+  <div class="foryou">Stay Online until a run has fully succeeded; after that, Offline is a fine
+  no-network re-root path — the cache is only published from a verified success.</div>
+</div>
+
+<div class="entry">
+  <div class="name">Payload sources</div>
+  <p>The catalogs the app reads: each is a GitHub <code>owner/repository</code> plus branch. Two
+  are configured by default (the fork's and BuSung's); your feed was added here
+  (<code>Krittzer/rmg-payloads-e1s-dzf2</code>, branch main). Each row can be enabled/disabled,
+  re-checked, or deleted; a missing one can be restored.</p>
+  <p><b>Add</b> reads the repo before saving it: it resolves the branch to a commit, parses its
+  <code>support/targets-v3.json</code>, and reports what it covers — how many payloads, which
+  models/kernels, and whether any fit this phone. A bad repo is refused with the reason.</p>
+  <p><b>Pin</b> (the lock on a row) freezes a source to one exact commit, so a feed can't move
+  under you — and a pinned source loads without the GitHub API, so it keeps working when
+  rate-limited. Pinning is by commit, never by tag (tags can move).</p>
+  <div class="foryou">Both of your entries live in your own feed; the built-in sources are a
+  useful fallback but serve the older 43499 exploit for this phone.</div>
+</div>
+
+<div class="entry">
+  <div class="name">Cached payload <span class="def">"known good"</span></div>
+  <p>The app's private copy of the last payload that finished a run with KernelSU verified.
+  Nothing is written while the exploit is running. Every later use re-checks it: digests, the
+  device and kernel it claims, and the helper version it was verified against (so an app update
+  invalidates a stale cache rather than running it). <b>Remove</b> forgets it.</p>
+  <div class="foryou">This is what the boot gates run. It only exists after a run the app itself
+  recognized as successful — which is why the first fully-verified run matters.</div>
+</div>
+
+<div class="entry">
+  <div class="name">Local payload</div>
+  <p>Imports an exploit <code>.so</code> from device storage (16&nbsp;MB cap, ELF-checked, copied
+  into app storage so it survives for boot-time runs). It exists for testing an exploit the feed
+  doesn't cover. While one is set, <b>every run uses it in place of the downloaded exploit</b> —
+  the KernelSU artifact still comes from the feed.</p>
+  <div class="caution">If a local payload is set, your feed's 98260 exploit is silently bypassed.
+  Your imported 43499 payload (Nov 28) is a break-glass backup — keep it as a <em>file</em>, not
+  as an active local payload.</div>
+</div>
+
+<h3>Inside the payload sheet (not in Settings, but part of the system)</h3>
+<p><b>Flavour chips</b> (All / KernelSU / KernelSU-Next / ReSukiSU) filter candidates by which
+KernelSU they stage — the flavour follows the payload you pick, and two flavours can never share
+a boot. <b>Show only my device</b> narrows the list. <b>Search</b> matches device, model or
+kernel. <b>Advanced mode</b> lets you pick any payload with model/kernel warnings instead of only
+exact matches. Rows also show how the kernel version lines up: an <em>exact release match</em>
+(tied to your build) versus a <em>version-only match</em>. Below the device rows sit the
+<b>Dirty Frag</b> rows — the second root path, one per flavour/tier, listed for every phone.</p>
+
+<h2 id="run">Run Management</h2>
+
+<div class="entry">
+  <div class="name">Disable KSU modules</div>
+  <p>The next load mounts no modules — for installing or debugging something without module
+  interference. KernelSU itself still loads.</p>
+</div>
+
+<div class="entry">
+  <div class="name">Protect image partitions <span class="def">off by default</span></div>
+  <p>Between winning bootstrap root and a verified kernel, marks the boot/system partitions
+  (<code>boot</code>, <code>init_boot</code>, <code>vendor_boot</code>, <code>dtbo</code>,
+  <code>super</code>, <code>optics</code>, <code>prism</code>, <code>vbmeta</code>, both slots)
+  read-only. It guards the one window where a mistake or a bad module write could leave the phone
+  bootable only from download mode. It also blocks intentional flashing from the phone during
+  that window, and clears at reboot; download-mode flashing (Odin) is never affected.</p>
+  <div class="foryou">Optional belt-and-braces. Your exploit never writes partitions, so either
+  position is defensible; leaving it off matches how the verified runs were made.</div>
+</div>
+
+<div class="entry">
+  <div class="name">Boot wait time <span class="def">manual runs</span></div>
+  <p>A floor that a manual run waits after a fresh boot before exploiting (Off / 30&nbsp;s up to
+  10&nbsp;min), measured from the boot itself. A just-booted kernel makes the race-y stage fail
+  for reasons the payload can't fix. The waiting screen always offers <b>Run now</b>.</p>
+</div>
+
+<div class="entry">
+  <div class="name">Run limits</div>
+  <p>Three ceilings the app itself enforces: whole-run time, how long the payload may print
+  nothing before it counts as stalled, and one helper command's time. Fresh-session payloads
+  (both your entries are marked this way) are never cut below one hour and skip the stall
+  detector entirely — the payload paces itself.</p>
+</div>
+
+<div class="entry">
+  <div class="name">Run plan</div>
+  <p>A preview of exactly what the next run gets handed: target and source, transport,
+  environment variables, ceilings, whether a slide offset is cached. Read-only — it's the
+  "why did the run stop there?" screen, in advance.</p>
+</div>
+
+<h2 id="root">Root Management</h2>
+
+<div class="entry">
+  <div class="name">KernelSU build <span class="def">readout, not a picker</span></div>
+  <p>Which flavour and release the payload resolved for this phone stages. It deliberately
+  follows the payload — a separate switch could disagree with what the run actually loads, which
+  is how you end up with a Next kernel and an official manager. Tapping just opens the sheet
+  where a payload is picked.</p>
+</div>
+
+<div class="entry">
+  <div class="name">KernelSU service file</div>
+  <p>The exact ksud artifact the feed serves for this device (yours: the audited no-patch-text
+  builds — 3.2.5 from BuSung's pair, 3.3.1 built from the Samsung patch with text-patching
+  compiled out).</p>
+</div>
+
+<div class="entry">
+  <div class="name">Install KernelSU <span class="def">on by default</span></div>
+  <p>The run's last decision. On: bootstrap root is spent loading KernelSU, and the run isn't
+  finished until the kernel's module list, the app's own <code>su</code>, or the helper's control
+  report confirms the channel. Off: the run stops at the root the exploit won — "root only",
+  nothing staged, nothing loaded, and the boot gates that need a load are disabled while off.</p>
+</div>
+
+<div class="entry">
+  <div class="name">Manager <span class="def">install</span></div>
+  <p>Installs the manager APK for the current flavour, by the best route available: KernelSU's
+  own root shell, Shizuku, your wireless-ADB pairing, or handing the APK to the system
+  installer.</p>
+</div>
+
+<div class="entry">
+  <div class="name">Manager version</div>
+  <p>Follows the payload: each feed entry declares the release its daemon was built from
+  (your entries: 3.2.5 and 3.3.1), and that release's manager is what's offered. A version typed
+  here still wins over everything. Drift indicators show when the offered and installed
+  managers disagree.</p>
+  <div class="caution">The one rule: run the entry, install its manager. A 3.3.1 manager over a
+  3.2.5 module (or the reverse) mismatches the handshake and reads as "not installed".</div>
+</div>
+
+<div class="entry">
+  <div class="name">Manager registration</div>
+  <p>Registers the installed manager with the KernelSU already in the kernel — the crowning
+  handshake, done from the app when the manager can't complete it itself.</p>
+</div>
+
+<div class="entry">
+  <div class="name">Versions <span class="def">readout</span></div>
+  <p>Live numbers: the kernel-side KernelSU version (the module actually loaded this boot) and
+  the installed manager's version, with mismatch marks. First place to look after any run.</p>
+</div>
+
+<div class="entry">
+  <div class="name">Auto soft restart <span class="def">on by default</span></div>
+  <p>After a verified load, asks ksud for a soft reboot on its own — a restart of Android's
+  userspace with the kernel (and the loaded module) untouched, so modules get picked up. Modules
+  mounted by the load don't enter apps until the framework restarts; this finishes the job
+  without a full reboot.</p>
+</div>
+
+<div class="entry">
+  <div class="name">Auto Root wait time <span class="def">gate settle</span></div>
+  <p>The boot gates' own wait-after-boot floor — separate from the manual one, because by the
+  time a gate runs, part of the settling has already happened.</p>
+</div>
+
+<div class="entry">
+  <div class="name">System UID install</div>
+  <p>The alternative reroot path's installer: injects a certificate and installs a small helper
+  as a system app, which can then re-root without Shizuku. Two-phase — the inject and the
+  install each take effect a boot later.</p>
+  <div class="foryou">Not needed on this phone — the timer gate plus Shizuku-at-boot covers
+  it with less machinery.</div>
+</div>
+
+<div class="entry">
+  <div class="name">Keep Odin reachable</div>
+  <p>Makes sure a rooted boot never blocks download mode — the escape hatch for worst days.</p>
+</div>
+
+<h2 id="gates">Root on boot — the four gates</h2>
+<p>Root dies at every reboot by design (the module lives in RAM), so a gate decides what a boot
+with no root does. <b>They are alternatives, not companions: turning one on turns the others
+off.</b> Each claims the boot's single attempt before running, and a userspace restart can't
+double-spend it.</p>
+
+<div class="gates">
+  <div class="gate on">
+    <div class="dot"></div>
+    <div><b>Auto Root via Timer</b><span>The one built for this phone: runs the saved
+    CVE-2026-98260 payload after a restart. Needs Shizuku running at boot with the app allowed
+    to use it, and a verified 98260 payload in the cache. Arms only after a run the app
+    recognized as successful.</span></div>
+  </div>
+  <div class="gate">
+    <div class="dot"></div>
+    <div><b>Auto Root via Payload</b><span>Runs the cached payload — the 43499 family — through
+    the same code the install screen drives. Needs a verified cache and Install-KSU on. This is
+    the GhostLock lottery at boot; your phone can do better.</span></div>
+  </div>
+  <div class="gate">
+    <div class="dot"></div>
+    <div><b>Auto Root via Helper</b><span>The system-uid helper re-roots — no Shizuku at boot
+    needed, but the helper must be installed (System UID install) and Shizuku must be up when it
+    happens.</span></div>
+  </div>
+  <div class="gate">
+    <div class="dot"></div>
+    <div><b>Auto Root via DirtyFrag</b><span>Runs the Dirty Frag chain (CVE-2026-43284) from the
+    app alone — needs nothing installed first, but that exploit path is likely mitigated on this
+    kernel.</span></div>
+  </div>
+</div>
+<div class="entry">
+  <div class="name">What the gate does once armed</div>
+  <p>After boot it checks, in order: the switch is on; KernelSU isn't already answering; this
+  boot hasn't been served; the attempt hasn't been spent; the cache holds the right payload.
+  Then it waits out the settle floor, runs through Shizuku, reports by notification (with a
+  Skip action), and starts Shizuku afterwards if you asked for that. Gates run in their own
+  process so they outlive the app; everything they need is inside the unlocked-phone storage,
+  which is why nothing roots before you unlock once.</p>
+  <div class="caution">One auto-root per boot, ever — including the SamTimer app. When the timer
+  gate is on, SamTimer's auto-root stays off. Two chains racing one kernel is panic roulette.</div>
+</div>
+
+<h2 id="shizuku">Shizuku Management</h2>
+<div class="entry">
+  <div class="name">Use Shizuku</div>
+  <p>The transport the payload runs through (as shell, uid 2000). Reads Shizuku's live state —
+  not running / running without this app's grant / ready — and only stores the preference once a
+  grant actually landed.</p>
+</div>
+<div class="entry">
+  <div class="name">Start Shizuku now</div>
+  <p>Starts Shizuku by the best route: KernelSU's root shell if root exists, your wireless-ADB
+  pairing, or the stored token as last resort. The timer gate depends on Shizuku being up.</p>
+</div>
+<div class="entry">
+  <div class="name">Shizuku start token</div>
+  <p>Opt-in: stores an authenticated start request so the Shizuku app itself can be asked to
+  start, token-scoped to that package only. Weakest route — the app can't verify it worked.</p>
+</div>
+<div class="entry">
+  <div class="name">Auto start Shizuku on boot</div>
+  <p>After each boot, brings Shizuku back by whichever route exists (root first, then pairing,
+  then token). A successful boot install starts it too. Required company for the timer gate.</p>
+  <div class="foryou">Keep on. The pairing route is loopback — the phone talks to its own
+  ad&nbsp;bd, no wifi needed after the one-time pairing.</div>
+</div>
+
+<h2 id="wireless">Wireless ADB Management</h2>
+<div class="entry">
+  <div class="name">Pair / Test / Remove</div>
+  <p>The app's own wireless-debugging identity. Pairing is the one-time step (code typed in the
+  notification while Android's pairing dialog is open; it also deep-links you to the right
+  screen). The stored key survives reboots. After pairing, both jobs — carrying a run, starting
+  Shizuku — connect to <code>127.0.0.1</code>, so no network is involved. Wireless debugging is
+  switched on only for the window needed and restored afterwards; a failsafe alarm re-turns it
+  off even if the app dies mid-window. Test verifies the pairing still works.</p>
+  <div class="foryou">Worth pairing once: it's the timer gate's no-root Shizuku starter.</div>
+</div>
+
+<h2 id="recovery">Recovery Management</h2>
+<div class="entry">
+  <div class="name">Reload modules</div>
+  <p>Runs KernelSU's module setup again through the installed daemon — the screen you reach for
+  when the manager says modules aren't there. Stages the installed ksud (hash-checked) only.</p>
+</div>
+<div class="entry">
+  <div class="name">Reboot Android</div>
+  <p>Recreates the Android runtime (zygote) through init — apps all close, kernel stays. Refuses
+  in words if the modules it's meant to make effective aren't mounted, or if the Zygisk/
+  LSPosed daemons it would strand aren't running.</p>
+</div>
+<div class="entry">
+  <div class="name">Soft restart</div>
+  <p>Hands the transition to ksud's own <code>soft-reboot</code>: stops and restarts the
+  userspace and walks the module lifecycle in order. Per-boot lock, so two requests can't race.
+  Root survives — the kernel isn't touched.</p>
+</div>
+<div class="entry">
+  <div class="name">Reboot and unroot</div>
+  <p>The full exit: clears all gates, empties <code>/data/adb</code> (modules, grants, daemon)
+  and the temp staging directory while a root shell still exists, then reboots into a clean,
+  unrooted phone. Surviving files are named in the report.</p>
+  <div class="dangerbox">Destructive by design — it deletes every module and root setting on the
+  phone. Read the confirmation dialog as a real one.</div>
+</div>
+
+<h2 id="system">System Management</h2>
+<div class="entry">
+  <div class="name">Battery optimisation exemption</div>
+  <p>What lets a run with the screen off survive — without it, doze can pause the app mid-run.</p>
+</div>
+<div class="entry">
+  <div class="name">Keep screen off during run</div>
+  <p>Leaves the screen off while a run is in flight instead of keeping it awake.</p>
+</div>
+<div class="entry">
+  <div class="name">Files left on device <span class="def">Trash</span></div>
+  <p>Lists what the app staged in <code>/data/local/tmp</code>, <code>/data/system</code> and
+  <code>/data/adb</code>, with per-folder and delete-all actions. <code>/data/adb</code> is
+  listed but never deleted from — that's the root itself. Nothing deletes itself automatically;
+  a file a retry might still need stays until you say otherwise.</p>
+</div>
+
+<p class="footnote">Verified against the installed build's own resources and the app's source
+(rushiranpise/Root-My-Galaxy-Next, dev branch). Behavior notes for this phone reflect the
+Dec 2026 setup: SamTimer-ported CVE-2026-98260 exploit, KernelSU 3.2.5 / 3.3.1 pairs, manager
+me.weishu.kernelsu.</p>
+
+</div>
