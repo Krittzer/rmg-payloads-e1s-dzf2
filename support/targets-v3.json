@@ -15,8 +15,8 @@
       "requiresFreshP0Session": true,
       "exploit": {
         "url": "https://raw.githubusercontent.com/Krittzer/rmg-payloads-e1s-dzf2/main/artifacts/e1s-S921BXXSFDZF2/cve-2026-98260-app.so",
-        "size": 2246120,
-        "sha256": "1475207c9104fee32c79f81411ff43bd1a01d2fa3d484e0411eb33a23b849d09"
+        "size": 2248560,
+        "sha256": "6dc660633900a4968c38fa73f775a08fecc17a7bbb9d64fd2e38d9f318d167c5"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/Krittzer/rmg-payloads-e1s-dzf2/main/kernelsu/ksud-e1s-S921BXXSFDZE1-kdp",
@@ -39,8 +39,8 @@
       "requiresFreshP0Session": true,
       "exploit": {
         "url": "https://raw.githubusercontent.com/Krittzer/rmg-payloads-e1s-dzf2/main/artifacts/e1s-S921BXXSFDZF2/cve-2026-98260-app.so",
-        "size": 2246120,
-        "sha256": "1475207c9104fee32c79f81411ff43bd1a01d2fa3d484e0411eb33a23b849d09"
+        "size": 2248560,
+        "sha256": "6dc660633900a4968c38fa73f775a08fecc17a7bbb9d64fd2e38d9f318d167c5"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/Krittzer/rmg-payloads-e1s-dzf2/main/kernelsu/ksud-e1s-S921BXXSFDZF2-v331-kdp",
