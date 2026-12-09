@@ -23,9 +23,13 @@ One entry, one exploit, one KernelSU generation:
 The exploit artifact `cve-2026-98260-app.so` (490,392 bytes, sha256
 `d2f6964b…e9e96b`, the "v5" trim: llvm-stripped, symlink staging, fast poll)
 is an RMG-Next timer-contract wrapper around the CVE-2026-98260 exploit
-(originally shipped in the SamTimer app), ported to this exact firmware. The embedded exploit binary is
-byte-identical (sha256 `0b6f7c0a…ef62f5`) to the build hardware-verified on a
-real SM-S921B on 2026-12-01. The wrapper stages the binary plus `uhexec` and
+(originally shipped in the SamTimer app), ported to this exact firmware. The
+embedded exploit binary is **code-identical** (same machine code, verified by
+section diff) to the build hardware-verified on a real SM-S921B on 2026-12-01
+— later revisions hardened the staging/cleanup script and stripped debug
+tables, so the file bytes differ; the original unstripped build (sha256
+`0b6f7c0a…ef62f5`) remains the verification reference, and each revision was
+itself hardware-re-verified on this device. The wrapper stages the binary plus `uhexec` and
 `ksud` into `/data/local/tmp/samtimer/`, forks the binary in `umhpipe` mode
 with `LD_PRELOAD` cleared, polls `cleanup.ok` with kill-proof backstops
 (module-live ground truth, marker backstop, detached mount backstop), and
