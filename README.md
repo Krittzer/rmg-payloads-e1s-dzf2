@@ -37,7 +37,7 @@ short-circuits safely when root is already live. Constants were derived
 offline from the DZF2 boot image (vmlinux-to-elf + BTF) and cross-validated
 against live kallsyms over three boots.
 
-- `ksud-e1s-S921BXXSFDZF2-v331-kdp` — the 3.3.1 no-patch-text KernelSU
+- `ksud-e1s-S921BXXSFDZF2-v3.3.1-kdp` — the 3.3.1 no-patch-text KernelSU
   userspace daemon + embedded module pair for the Exynos 2400. Pairs with the
   official KernelSU manager **v3.3.1** (`me.weishu.kernelsu`, versionCode
   32680). Do **not** mix with other manager versions on this kernel.
@@ -64,11 +64,11 @@ Use only on devices you own or are explicitly authorized to test.
 Phone moved to S921BXXSJEZK1 (SPL 2026-11-05, One UI 9, kernel 6.1.162-android14-11) via Odin. New entry `e1s-S921BXXSJEZK1-cve-2026-98260-ksu325`:
 
 - **Exploit**: SamTimer-lineage binary built from the SamTimer-jek1 tree + the permanent phys-scan patch (odd-slide-boot fix, see PORT-NOTES-JEK1.md) + `--package-name me.weishu.kernelsu` at both staging sites; embedded byte-exact (single occurrence) in the RMG wrapper. libtimer sha256 `e7f13611...` (A/B-verified build), wrapper sha256 `14485c22...`.
-- **KernelSU**: `ksud-e1s-6.1.162-weishu-kdp` = Time-My-Galaxy generic KSU (weishu) 6.1.162 daemon; embedded module audited vs our JEZK1 vmlinux: 202/202 undefined syms resolve, `__versions` empty (manual relocation), 0 stop_machine refs, vermagic exact `6.1.162-android14-11`. Pairs with the already-installed me.weishu.kernelsu 3.2.5 (32525) manager.
+- **KernelSU**: `ksud-e1s-S921BXXSJEZK1-v3.2.5-kdp` = Time-My-Galaxy generic KSU (weishu) 6.1.162 daemon; embedded module audited vs our JEZK1 vmlinux: 202/202 undefined syms resolve, `__versions` empty (manual relocation), 0 stop_machine refs, vermagic exact `6.1.162-android14-11`. Pairs with the already-installed me.weishu.kernelsu 3.2.5 (32525) manager.
 - Entry 1 (DZF2/ksu331) KEPT as a legacy entry at Krister's request: the artifacts are hardware-proven on 6.1.157-era S921B firmware and may benefit other users still on pre-November-2026 patches. Kernel-version matching (6.1.157 vs 6.1.162) prevents cross-selection; phone-side KnownGood cache hygiene is handled at the gate (disarm + fresh online run), not by deleting history.
 
 Hardware status at publish: exploit chain hardware-proven on this exact kernel (2026-12-18 00:40 root via the same libtimer, ksunext pairing); THIS entry (weishu pairing) unverified-until-first-run.
 
 ## Entry 3 (2026-12-18): JEK1 / KernelSU 3.3.2 (the update ritual, first run)
 
-`e1s-S921BXXSJEZK1-cve-2026-98260-ksu332`: same exploit artifact as entry 2 (manager-agnostic wrapper); new `ksud-e1s-6.1.162-v332-kdp` (sha `de259fd0...`) built from tiann v3.3.2 (fdd2012b, code 32767, uapi 7) + samsung-kdp-rkp-defex patch hand-rebased (4 conflict files: init.c, selinux_hide.c = kprobe routing composed with v3.3.2 LSM/backup rework; patch_memory.c NO_PATCH_TEXT guard; tp_marker.c includes) + CONFIG_KSU_SAMSUNG_NO_PATCH_TEXT=y, vermagic exact `6.1.162-android14-11`. Module audit vs JEZK1 vmlinux: 242/242 syms resolve, __versions empty, 0 stop_machine refs; embedded-module deflate match verified. Pairs with the official KernelSU 3.3.2 manager (32767-7). Entry 2 (3.2.5) demoted to legacy — a 3.3.x manager refuses a 3.2.5 module. Build tree: WSL ~/ksu332 (branch e1s/v3.3.2); upstreamed to private Krittzer/KernelSU-e1s pending.
+`e1s-S921BXXSJEZK1-cve-2026-98260-ksu332`: same exploit artifact as entry 2 (manager-agnostic wrapper); new `ksud-e1s-S921BXXSJEZK1-v3.3.2-kdp` (sha `de259fd0...`) built from tiann v3.3.2 (fdd2012b, code 32767, uapi 7) + samsung-kdp-rkp-defex patch hand-rebased (4 conflict files: init.c, selinux_hide.c = kprobe routing composed with v3.3.2 LSM/backup rework; patch_memory.c NO_PATCH_TEXT guard; tp_marker.c includes) + CONFIG_KSU_SAMSUNG_NO_PATCH_TEXT=y, vermagic exact `6.1.162-android14-11`. Module audit vs JEZK1 vmlinux: 242/242 syms resolve, __versions empty, 0 stop_machine refs; embedded-module deflate match verified. Pairs with the official KernelSU 3.3.2 manager (32767-7). Entry 2 (3.2.5) demoted to legacy — a 3.3.x manager refuses a 3.2.5 module. Build tree: WSL ~/ksu332 (branch e1s/v3.3.2); upstreamed to private Krittzer/KernelSU-e1s pending.
