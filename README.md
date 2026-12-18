@@ -58,3 +58,13 @@ end of life for this profile. Requires Shizuku running (RMG Next runs timer
 payloads through it only).
 
 Use only on devices you own or are explicitly authorized to test.
+
+## Entry 2 (2026-12-18): JEZK1 / KernelSU 3.2.5 (weishu)
+
+Phone moved to S921BXXSJEZK1 (SPL 2026-11-05, One UI 9, kernel 6.1.162-android14-11) via Odin. New entry `e1s-S921BXXSJEZK1-cve-2026-98260-ksu325`:
+
+- **Exploit**: SamTimer-lineage binary built from the SamTimer-jek1 tree + the permanent phys-scan patch (odd-slide-boot fix, see PORT-NOTES-JEK1.md) + `--package-name me.weishu.kernelsu` at both staging sites; embedded byte-exact (single occurrence) in the RMG wrapper. libtimer sha256 `e7f13611...` (A/B-verified build), wrapper sha256 `14485c22...`.
+- **KernelSU**: `ksud-e1s-6.1.162-weishu-kdp` = Time-My-Galaxy generic KSU (weishu) 6.1.162 daemon; embedded module audited vs our JEZK1 vmlinux: 202/202 undefined syms resolve, `__versions` empty (manual relocation), 0 stop_machine refs, vermagic exact `6.1.162-android14-11`. Pairs with the already-installed me.weishu.kernelsu 3.2.5 (32525) manager.
+- Entry 1 (DZF2/ksu331) KEPT as a legacy entry at Krister's request: the artifacts are hardware-proven on 6.1.157-era S921B firmware and may benefit other users still on pre-November-2026 patches. Kernel-version matching (6.1.157 vs 6.1.162) prevents cross-selection; phone-side KnownGood cache hygiene is handled at the gate (disarm + fresh online run), not by deleting history.
+
+Hardware status at publish: exploit chain hardware-proven on this exact kernel (2026-12-18 00:40 root via the same libtimer, ksunext pairing); THIS entry (weishu pairing) unverified-until-first-run.

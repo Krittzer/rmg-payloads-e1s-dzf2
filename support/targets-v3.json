@@ -2,8 +2,32 @@
   "schemaVersion": 3,
   "payloads": [
     {
+      "payloadId": "e1s-S921BXXSJEZK1-cve-2026-98260-ksu325",
+      "displayName": "Galaxy S24 (Exynos) | S921BXXSJEZK1 | CVE-2026-98260 | KernelSU 3.2.5",
+      "cve": "CVE-2026-98260",
+      "models": [
+        "SM-S921B"
+      ],
+      "kernelVersions": [
+        "6.1.162",
+        "6.1.162-android14-11"
+      ],
+      "requiresFreshP0Session": true,
+      "exploit": {
+        "url": "https://raw.githubusercontent.com/Krittzer/rmg-payloads-e1s-dzf2/main/artifacts/e1s-S921BXXSJEZK1/cve-2026-98260-app.so",
+        "size": 2246856,
+        "sha256": "14485c224d8e46a55cd68ed5e62a0d379bb9e86124bc11331aff9bbd1ebb7d91"
+      },
+      "kernelsu": {
+        "url": "https://raw.githubusercontent.com/Krittzer/rmg-payloads-e1s-dzf2/main/kernelsu/ksud-e1s-6.1.162-weishu-kdp",
+        "size": 4602440,
+        "sha256": "5cd19258692d87743a92078b25b40974d07e30a4f7e7dbeb10777ae039db7c7c",
+        "version": "3.2.5"
+      }
+    },
+    {
       "payloadId": "e1s-S921BXXSFDZF2-cve-2026-98260-ksu331",
-      "displayName": "Galaxy S24 (Exynos) | S921BXXSFDZF2 | CVE-2026-98260 | KernelSU 3.3.1",
+      "displayName": "Galaxy S24 (Exynos) | S921BXXSFDZF2 (legacy, SPL 2026-06) | CVE-2026-98260 | KernelSU 3.3.1",
       "cve": "CVE-2026-98260",
       "models": [
         "SM-S921B"
