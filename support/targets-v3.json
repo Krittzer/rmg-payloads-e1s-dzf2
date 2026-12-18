@@ -3,7 +3,7 @@
   "payloads": [
     {
       "payloadId": "e1s-S921BXXSJEZK1-cve-2026-98260-ksu332",
-      "displayName": "Galaxy S24 (Exynos) | S921BXXSJEZK1 | CVE-2026-98260 | KernelSU 3.3.2",
+      "displayName": "Galaxy S24 | KernelSU 3.3.2",
       "cve": "CVE-2026-98260",
       "models": [
         "SM-S921B"
@@ -27,7 +27,7 @@
     },
     {
       "payloadId": "e1s-S921BXXSJEZK1-cve-2026-98260-ksu325",
-      "displayName": "Galaxy S24 (Exynos) | S921BXXSJEZK1 (legacy 3.2.5 manager) | CVE-2026-98260 | KernelSU 3.2.5",
+      "displayName": "Galaxy S24 (Exynos) | KernelSU 3.2.5",
       "cve": "CVE-2026-98260",
       "models": [
         "SM-S921B"
@@ -51,7 +51,7 @@
     },
     {
       "payloadId": "e1s-S921BXXSFDZF2-cve-2026-98260-ksu331",
-      "displayName": "Galaxy S24 (Exynos) | S921BXXSFDZF2 (legacy, SPL 2026-06) | CVE-2026-98260 | KernelSU 3.3.1",
+      "displayName": "Galaxy S24 (Exynos) | KernelSU 3.3.1",
       "cve": "CVE-2026-98260",
       "models": [
         "SM-S921B"
