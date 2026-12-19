@@ -20,8 +20,8 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/Krittzer/rmg-payloads-e1s-dzf2/main/kernelsu/ksud-e1s-S921BXXSJEZK1-v3.3.2-kdp",
-        "size": 5542096,
-        "sha256": "de259fd0caf56cdbd22ceb8f6c5f09587dfd7c51cd2bc23b07ae91379dc850a0",
+        "size": 5543760,
+        "sha256": "5f30f4d6ff1dfb0e04eb84fecccde6854f8c72191e715013bc2e98232bc99c9c",
         "version": "3.3.2"
       }
     },
