@@ -72,6 +72,30 @@
         "sha256": "d0501044edf91445459cd91abba55ffac85d6168dc3d76d5b2420982a4e5a6df",
         "version": "3.3.1"
       }
+    },
+    {
+      "payloadId": "e1s-S921BXXSJEZK1-cve-2026-99491-ksu332",
+      "displayName": "Galaxy S24 | KSU 3.3.2 | 99491 Wacom (manual)",
+      "cve": "CVE-2026-99491",
+      "models": [
+        "SM-S921B"
+      ],
+      "kernelVersions": [
+        "6.1.162",
+        "6.1.162-android14-11"
+      ],
+      "requiresFreshP0Session": true,
+      "exploit": {
+        "url": "https://raw.githubusercontent.com/Krittzer/rmg-payloads-e1s-dzf2/main/artifacts/e1s-S921BXXSJEZK1/cve-2026-99491-app.so",
+        "size": 613808,
+        "sha256": "7071597eb088c0b272ef141fdac955a04d14d1979950fec6d2f2ee6588336305"
+      },
+      "kernelsu": {
+        "url": "https://raw.githubusercontent.com/Krittzer/rmg-payloads-e1s-dzf2/main/kernelsu/ksud-e1s-S921BXXSJEZK1-v3.3.2-kdp",
+        "size": 5543760,
+        "sha256": "5f30f4d6ff1dfb0e04eb84fecccde6854f8c72191e715013bc2e98232bc99c9c",
+        "version": "3.3.2"
+      }
     }
   ]
 }

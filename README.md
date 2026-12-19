@@ -87,3 +87,13 @@ Kernel changes on top of the 2026-12-18 build (source: KernelSU commit `0cdd7a6e
 Ground truth for these fixes: the "libsu 6 mystery" does not exist — libsu 6.0.0 still `exec("su")` (upstream source verified), and other libsu apps root fine through this module's sucompat path. Material Files' zero-sulog behavior was its silent ENOENT fallback to Shizuku; the sulog shows every "MF with root" moment going through the Shizuku starter. Fixed grants make the normal path work.
 
 Verification tooling: `~/ksu332/tools/ksu-policy-dump.c` (cross-compiled, on-phone `/data/local/tmp/ksu-policy-dump`) reads the kernel-truth UID policy snapshot via `KSU_IOCTL_GET_UID_POLICY_SNAPSHOT` — check `uid=10335 allow=1` after the next restage, then after the next package-install burst (old builds lost grants there), and `dmesg | grep ksu_persist` from an init-context script for save confirmation.
+
+
+## Entry 4 (2026-12-19): JEZK1 / KernelSU 3.3.2 / CVE-2026-99491 (Wacom/uhid) - second root vector
+
+`e1s-S921BXXSJEZK1-cve-2026-99491-ksu332`: the CVE-2026-99491 (wacom HID sibling-removal UAF) chain ported to e1s/JEZK1 - the exploit family whose fix is not until the Jan-2027 ASB, i.e. the expected live vector on Dec-2026+ firmware. Hardware-proven end-to-end on 2026-12-19 (module live, su verified uid=0 u:r:ksu:s0, ksud lifecycle rc=0, SELinux restored, ROOT DONE).
+
+- **Exploit** `cve-2026-99491-app.so` (613,808 B): 1Root-S26 lineage (jonrazta89, MIT) adapted to e1s - profile offsets from the recovered JEZK1 vmlinux, e1s struct layouts from BTF (input_dev 0x648: sw 0x1d0 / vals 0x5f8; cred 0xb0 uid+4), defex creds_FAST_hash anchor, sysctl_perf_event_paranoid+mlock adjacency. Payload embeds profile + ksu332 module + ko-syms table (242 syms), stages them under /data/local/tmp/cve99491-rmg/, consumes ksud from the RMG staging. OneSU-only feature-policy tail patched to warn-and-continue (standard me.weishu.kernelsu manager lacks feature-set-su_request; root is already live at that point).
+- **KernelSU**: same artifact as entry 3 (5f30f4d6, v3.3.2-kdp).
+- **Status**: contract-validated through the RMG LD_PRELOAD path on-device; per-boot RMG-driven validation pending. **Manual selection** until then - entry 3 (98260) stays the auto default; both entries match the same kernelVersions (mix-up history: 5e80e7c).
+- Window note: run early in boot like all trace-event exploits here (the RMG ~95 s auto-fire works; the event window closes ~99 s).
